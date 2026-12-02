@@ -12,7 +12,7 @@
 <p class="notice" id="statusMessage" aria-live="polite"></p><div class="list" id="projects"><div class="empty">Loading projects…</div></div></section>
 </main>
 <script>
-const URL='https://bfipqabigjnkhbodcjio.supabase.co',KEY='sb_publishable_KU8d-3oULKPUDY5m1JnCOw_6itLrjw6',ADMIN='ediotikkworks@gmail.com', $=id=>document.getElementById(id),statuses=['New','Reviewed','In Progress','On Hold','Completed','Archived'];let rows=[],token='',refresh='';
+const URL='https://bfipqabigjnkhbodcjio.supabase.co',KEY='sb_publishable_KU8d-3oULKPuDY5m1JnCOw_6itLrjw6',ADMIN='ediotikkworks@gmail.com', $=id=>document.getElementById(id),statuses=['New','Reviewed','In Progress','On Hold','Completed','Archived'];let rows=[],token='',refresh='';
 function sessionSave(d){token=d?.access_token||'';refresh=d?.refresh_token||'';if(token)sessionStorage.setItem('ediotikk_admin_session',JSON.stringify(d));else sessionStorage.removeItem('ediotikk_admin_session')}
 async function api(path,opt={}){const h={apikey:KEY,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(opt.headers||{})};const r=await fetch(URL+path,{...opt,headers:h});const t=await r.text();let d;try{d=t?JSON.parse(t):null}catch{d=t}if(!r.ok)throw Error(d?.msg||d?.message||d?.error_description||d?.error||'HTTP '+r.status);return d}
 async function renew(){if(!refresh)return false;try{sessionSave(await api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:refresh})}));return true}catch(e){sessionSave(null);return false}}
